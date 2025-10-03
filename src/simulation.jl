@@ -78,6 +78,8 @@ function get_booster_inputs(network, net_name, sim_days, Δk, Δt; control_patte
         b_loc = []
     elseif net_name == "L-town"
         b_loc = []
+    elseif net_name == "Richmond"
+        b_loc = []
     else
         b_loc = nothing
         @error "Network name not recognized."

@@ -514,13 +514,13 @@ end
 Function to plot simulation time series at select elements
 """
 function plot_timeseries_sim(network, state_df, state_to_plot, elements_to_plot; fig_size=(600, 450), save_fig=false)
-
+    println("The length of elements_to_plot is ",length(elements_to_plot))
     if length(elements_to_plot) > 1
         ymin = minimum(describe(state_df[!, string.(elements_to_plot)]).min)
         ymax = maximum(describe(state_df[!, string.(elements_to_plot)]).max)
     elseif length(elements_to_plot) == 1
-        ymin = minimum(state_df[!, string.(elements_to_plot)])
-        ymax = maximum(state_df[!, string.(elements_to_plot)])
+        ymin = minimum(state_df[!, string.(elements_to_plot[1])])
+        ymax = maximum(state_df[!, string.(elements_to_plot[1])])
     else
         @info "No elements selected to plot."
     end
@@ -606,15 +606,16 @@ end
 """
 Function to plot optimization time series at select elements
 """
-function plot_timeseries_opt(network, opt_results, elements_to_plot; fig_size=(600, 450), save_fig=false)
+function plot_timeseries_opt(network, opt_results, elements_to_plot; sim_days=1, Δk=3600, fig_size=(600, 450), save_fig=false)
     # state_to_plot::Vararg{Vector{Symbol}}, state_af::Vararg{Vector{Float64}}
 
-    xmax = network.n_t; x = 1:24
+    xmax = Int(get_hydraulic_time_steps(network, sim_days, Δk)) #network.n_t; 
+    x = 1:24*sim_days
 
     if elements_to_plot == "pumps" #|| elements_to_plot[fig] == "tanks"
         states_to_plot = [ :q, :θ ] #:θ⁺, :θ⁻ ];
         elements_to_plot_idx = network.pump_idx
-        highlight_timesteps = findall(Bool.(opt_results.z[network.pump_idx,:]))
+        highlight_timesteps = findall(Bool.(opt_results.z[network.pump_idx,1:xmax]))
         legend = "Pumps"
 
         pump_A = network.pump_A; pump_B = network.pump_B; pump_C = network.pump_C

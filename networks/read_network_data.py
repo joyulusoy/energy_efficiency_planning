@@ -12,13 +12,13 @@ import sys
 if len(sys.argv) > 1:
     net_name = sys.argv[1]
 else:
-    net_name = "Threenode" # "Threenode", "Net1", "Net3"
+    net_name = "Richmond" #"Threenode" # "Threenode", "Net1", "Net3"
 
 print(f"Reading network data for {net_name}...")
 
 inp_file =  net_name + '.inp'
-data_path = os.path.join(os.getcwd() + "/" + net_name + "/")
-
+data_path = os.path.join(os.getcwd(), "networks", net_name) #os.path.join(os.getcwd() + "/networks/" + net_name + "/")
+file_path = os.path.join(data_path, inp_file)
 
 # call wntr and simulate network hydraulics
 wn = wntr.network.WaterNetworkModel(os.path.join(data_path, inp_file))
